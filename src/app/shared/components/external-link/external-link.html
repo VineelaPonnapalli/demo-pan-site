@@ -1,0 +1,26 @@
+@let target = resolved();
+
+@if (target.mode === 'internal') {
+  <a
+    [routerLink]="target.routerLink"
+    [fragment]="target.fragment"
+    [class]="linkClass()"
+    [attr.aria-label]="ariaLabel()"
+  >
+    <ng-content />
+  </a>
+} @else if (target.mode === 'service') {
+  <a
+    [href]="target.href"
+    [class]="linkClass()"
+    [attr.aria-label]="ariaLabel()"
+    [attr.target]="openInNewTab() ? '_blank' : null"
+    [attr.rel]="openInNewTab() ? 'noopener noreferrer' : null"
+  >
+    <ng-content />
+  </a>
+} @else {
+  <a [href]="target.href" [class]="linkClass()" [attr.aria-label]="ariaLabel()">
+    <ng-content />
+  </a>
+}

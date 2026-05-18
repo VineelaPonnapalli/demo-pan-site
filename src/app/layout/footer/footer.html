@@ -1,0 +1,41 @@
+<footer class="gov-footer mt-auto border-t border-slate-300 bg-gov-secondary text-gov-text-on-dark" role="contentinfo">
+  <div class="gov-container py-8">
+    <div>
+      <section aria-labelledby="footer-accessibility-heading">
+        <h2 id="footer-accessibility-heading" class="mb-3 text-sm font-semibold uppercase tracking-wide">
+          {{ language.translations().footer.accessibility }}
+        </h2>
+        <ul class="space-y-2 text-sm">
+          @for (link of accessibilityLinks; track link.linkKey) {
+            <li>
+              @if (link.hash) {
+                <a
+                  [href]="link.hash"
+                  class="text-gov-text-on-dark underline-offset-2 hover:underline gov-focus-ring"
+                  (click)="skipToMain($event)"
+                >
+                  {{ linkLabel(link.linkKey) }}
+                </a>
+              } @else if (link.path) {
+                <a
+                  [routerLink]="link.path"
+                  [fragment]="link.fragment"
+                  class="text-gov-text-on-dark underline-offset-2 hover:underline gov-focus-ring"
+                  [attr.aria-label]="linkAria(link.linkKey)"
+                >
+                  {{ linkLabel(link.linkKey) }}
+                </a>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+
+    <p class="mt-8 border-t border-slate-600 pt-4 text-xs text-gov-text-muted-on-dark">
+      <time datetime="2026-05-15">{{ language.translations().footer.lastUpdated }} {{ lastUpdated }}</time>
+      <span aria-hidden="true"> &middot; </span>
+      <span>&copy; {{ language.translations().footer.copyright }}</span>
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,178 @@
+@let t = pan();
+
+<article
+  class="gov-pan-application rounded-lg border border-slate-200 bg-gov-surface p-6 shadow-sm md:p-8"
+  aria-labelledby="pan-application-heading"
+>
+  <header class="mb-8 border-b border-slate-200 pb-6">
+    <h1 id="pan-application-heading" class="text-2xl font-bold text-gov-secondary md:text-3xl">
+      {{ t.title }}
+    </h1>
+    <p class="mt-3 max-w-3xl text-gov-text-muted">{{ t.intro }}</p>
+  </header>
+
+  <div class="grid gap-8 lg:grid-cols-2 lg:items-start">
+    <aside class="space-y-6" aria-labelledby="pan-info-heading">
+      <h2 id="pan-info-heading" class="sr-only">{{ t.keyInfoSr }}</h2>
+
+      <section class="rounded-lg border border-slate-200 bg-white p-5" aria-labelledby="key-info-heading">
+        <h3 id="key-info-heading" class="border-b-2 border-gov-primary pb-2 text-lg font-semibold text-gov-primary">
+          {{ t.keyInfoTitle }}
+        </h3>
+        <ul class="mt-4 space-y-3 text-sm leading-relaxed text-gov-text-muted">
+          @for (info of t.keyInfo; track info.id) {
+            <li>
+              @if (info.emphasis) {
+                <strong class="text-gov-secondary">{{ info.emphasis }}</strong>
+              }
+              {{ info.summary }}
+            </li>
+          }
+        </ul>
+      </section>
+
+      <section class="rounded-lg border border-slate-200 bg-white p-5" aria-labelledby="documents-heading">
+        <h3 id="documents-heading" class="border-b-2 border-gov-primary pb-2 text-lg font-semibold text-gov-primary">
+          {{ t.documentsTitle }}
+        </h3>
+        <ul class="mt-4 space-y-4 text-sm leading-relaxed text-gov-text-muted">
+          @for (document of t.documents; track document.id) {
+            <li>
+              <strong class="text-gov-secondary">{{ document.category }}</strong>
+              <p class="mt-1">{{ document.description }}</p>
+              <p class="mt-1 text-xs text-gov-text-muted">
+                <span class="font-medium">{{ t.examplesLabel }}</span> {{ document.examples }}
+              </p>
+            </li>
+          }
+        </ul>
+        <p class="mt-4 text-xs text-gov-text-muted">
+          {{ t.documentsNote }}
+          <app-external-link
+            linkKey="panOverview"
+            linkClass="gov-link"
+            [ariaLabel]="t.documentsLinkAria"
+          >
+            {{ t.documentsLinkLabel }}
+          </app-external-link>
+        </p>
+      </section>
+
+      <section class="rounded-lg border border-slate-200 bg-white p-5" aria-labelledby="fee-heading">
+        <h3 id="fee-heading" class="border-b-2 border-gov-primary pb-2 text-lg font-semibold text-gov-primary">
+          {{ t.feeTitle }}
+        </h3>
+        <dl class="mt-4 space-y-4">
+          @for (fee of feeStructures(); track fee.id) {
+            <div class="space-y-1">
+              <div class="flex items-baseline justify-between gap-4 rounded-md bg-gov-surface px-4 py-3">
+                <dt class="text-sm font-medium text-gov-secondary">{{ fee.label }}</dt>
+                <dd class="text-lg font-bold text-gov-primary">
+                  <span class="sr-only">{{ t.feeAmountSr }}</span>
+                  {{ fee.displayAmount }}
+                </dd>
+              </div>
+              @if (fee.note) {
+                <p class="px-1 text-xs text-gov-text-muted">{{ fee.note }}</p>
+              }
+            </div>
+          }
+        </dl>
+        <p class="mt-4 text-xs text-gov-text-muted">{{ t.feeNote }}</p>
+      </section>
+    </aside>
+
+    <div id="pan-services" class="space-y-6 scroll-mt-8">
+      <section aria-labelledby="apply-online-heading">
+        <h2 id="apply-online-heading" class="mb-4 border-b-2 border-gov-primary pb-2 text-lg font-semibold text-gov-primary">
+          {{ t.applyTitle }}
+        </h2>
+        <p class="mb-4 text-sm text-gov-text-muted">{{ t.applyIntro }}</p>
+
+        <div
+          class="max-w-xl rounded-lg border-2 border-gov-primary/20 bg-white p-5 shadow-sm"
+          aria-labelledby="service-title-protean"
+        >
+          <h3 id="service-title-protean" class="text-base font-semibold text-gov-secondary">
+            {{ proteanService().title }}
+          </h3>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-gov-primary">
+            {{ proteanService().provider }}
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-gov-text-muted">{{ proteanService().description }}</p>
+          <a
+            [routerLink]="proteanService().internalPath"
+            class="gov-btn-primary mt-4 inline-flex"
+            [attr.aria-label]="proteanService().ariaLabel"
+          >
+            {{ t.proceedTo }} {{ proteanService().title }}
+          </a>
+        </div>
+      </section>
+
+      <section class="rounded-lg border border-slate-200 bg-white p-5" aria-labelledby="quick-links-heading">
+        <h2 id="quick-links-heading" class="border-b-2 border-gov-primary pb-2 text-lg font-semibold text-gov-primary">
+          {{ t.quickLinksTitle }}
+        </h2>
+        <p class="mt-3 text-sm text-gov-text-muted">{{ t.quickLinksIntro }}</p>
+        <ul class="mt-4 space-y-3">
+          @for (quickLink of quickLinks(); track quickLink.id) {
+            <li class="rounded-md border border-slate-200 bg-gov-surface px-4 py-3">
+              <app-external-link
+                [linkKey]="quickLink.linkKey"
+                linkClass="gov-link font-semibold"
+                [ariaLabel]="quickLink.ariaLabel"
+              >
+                {{ quickLink.label }}
+              </app-external-link>
+              <p class="mt-1 text-xs text-gov-text-muted">{{ quickLink.description }}</p>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <section class="rounded-lg border border-slate-200 bg-white p-5" aria-labelledby="ekyc-guide-heading">
+        <h2 id="ekyc-guide-heading" class="border-b-2 border-gov-primary pb-2 text-lg font-semibold text-gov-primary">
+          {{ t.ekycTitle }}
+        </h2>
+        <p class="mt-3 text-sm text-gov-text-muted">{{ t.ekycIntro }}</p>
+
+        <div
+          class="mt-4 divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200"
+          [attr.aria-label]="t.ekycStepsAria"
+        >
+          @for (step of t.ekycSteps; track step.id) {
+            <div class="bg-white">
+              <h3 [id]="headingId(step.id)" class="m-0">
+                <button
+                  type="button"
+                  class="flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left text-sm font-semibold text-gov-secondary transition-colors hover:bg-gov-surface gov-focus-ring"
+                  [attr.aria-expanded]="isStepExpanded(step.id)"
+                  [attr.aria-controls]="panelId(step.id)"
+                  (click)="toggleStep(step.id)"
+                >
+                  <span>{{ step.title }}</span>
+                  <span
+                    class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-gov-primary text-gov-primary"
+                    [attr.aria-label]="isStepExpanded(step.id) ? t.collapseStep : t.expandStep"
+                  >
+                    <span aria-hidden="true">{{ isStepExpanded(step.id) ? '−' : '+' }}</span>
+                  </span>
+                </button>
+              </h3>
+              <div
+                [id]="panelId(step.id)"
+                role="region"
+                [attr.aria-labelledby]="headingId(step.id)"
+                [hidden]="!isStepExpanded(step.id)"
+                class="border-t border-slate-100 bg-gov-surface px-4 py-3"
+              >
+                <p class="text-sm leading-relaxed text-gov-text-muted">{{ step.content }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+</article>

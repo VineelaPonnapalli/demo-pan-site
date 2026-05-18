@@ -1,0 +1,56 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+
+@theme {
+  --color-gov-primary: #004a99;
+  --color-gov-secondary: #002b5c;
+  --color-gov-surface: #f8fafc;
+  /* WCAG AA text on white / gov-surface (≥ 4.5:1) */
+  --color-gov-text: #1e293b;
+  --color-gov-text-muted: #334155;
+  /* WCAG AA text on gov-secondary / slate-800 backgrounds */
+  --color-gov-text-on-dark: #e2e8f0;
+  --color-gov-text-muted-on-dark: #cbd5e1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-gov-text;
+  }
+}
+
+@layer components {
+  .gov-container {
+    @apply mx-auto w-full max-w-6xl px-4;
+  }
+
+  .sr-only {
+    @apply absolute h-px w-px overflow-hidden p-0 -m-px whitespace-nowrap border-0;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .gov-link {
+    @apply text-gov-primary underline-offset-2 hover:underline;
+  }
+
+  .gov-link:focus-visible {
+    @apply outline-2 outline-offset-2 outline-gov-primary;
+  }
+
+  .gov-btn-primary {
+    @apply inline-flex items-center justify-center rounded-md bg-gov-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gov-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gov-primary;
+  }
+
+  .gov-btn-ghost {
+    @apply rounded border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-gov-text-muted transition-colors hover:bg-gov-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gov-primary;
+  }
+
+  .gov-focus-ring:focus-visible {
+    @apply outline-2 outline-offset-2 outline-gov-primary;
+  }
+}

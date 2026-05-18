@@ -1,0 +1,73 @@
+<header class="gov-header border-b border-slate-300 bg-white" role="banner">
+  <div class="gov-header__utility border-b border-slate-200 bg-slate-100">
+    <div class="gov-container flex items-center justify-end gap-3 py-1.5 text-sm">
+      <span class="text-gov-text-muted" aria-live="polite">
+        <span class="sr-only">{{ language.translations().header.currentLang }}</span>
+        {{ language.activeLanguageLabel() }}
+      </span>
+      <button
+        type="button"
+        class="gov-btn-ghost"
+        [attr.aria-label]="
+          language.translations().header.switchTo +
+          ' ' +
+          (language.currentLanguage() === 'en' ? 'Hindi' : 'English')
+        "
+        (click)="language.toggle()"
+      >
+        <span aria-hidden="true">{{ language.translations().header.languagePrefix }}</span>
+        {{ language.toggleLabel() }}
+      </button>
+    </div>
+  </div>
+
+  <div class="gov-container flex flex-wrap items-center gap-4 py-4 md:gap-6">
+    <a routerLink="/" class="flex shrink-0 items-center gap-3 no-underline gov-focus-ring rounded">
+      <img
+        src="/images/gov-emblem-placeholder.svg"
+        alt="Government of India national emblem"
+        width="56"
+        height="56"
+        class="h-14 w-14 shrink-0 rounded-full border-2 border-slate-400 bg-gov-surface object-contain p-1"
+      />
+      <div class="min-w-0">
+        <p class="text-xs font-medium uppercase tracking-wide text-gov-text-muted">
+          {{ language.translations().header.govtLine }}
+        </p>
+        <p class="text-lg font-bold leading-tight text-gov-text md:text-xl">
+          {{ language.translations().header.deptLine }}
+        </p>
+        <p class="text-sm text-gov-text-muted">{{ language.translations().header.portalLine }}</p>
+      </div>
+    </a>
+
+    <nav class="ml-auto" aria-label="Main navigation">
+      <ul class="flex flex-wrap gap-1 md:gap-2">
+        @for (link of navLinks; track link.navKey) {
+          <li>
+            @if (link.external && link.linkKey) {
+              <app-external-link
+                [linkKey]="link.linkKey"
+                linkClass="gov-nav-link block rounded px-3 py-2 text-sm font-medium text-gov-text-muted no-underline hover:bg-gov-surface gov-focus-ring"
+                [ariaLabel]="language.translations().header.navAria[link.navKey]"
+              >
+                {{ language.translations().header.nav[link.navKey] }}
+              </app-external-link>
+            } @else {
+              <a
+                [routerLink]="link.path"
+                [fragment]="link.fragment"
+                routerLinkActive="gov-nav-link--active"
+                [routerLinkActiveOptions]="{ exact: link.exact ?? false }"
+                class="gov-nav-link block rounded px-3 py-2 text-sm font-medium text-gov-text-muted no-underline hover:bg-gov-surface gov-focus-ring"
+                [attr.aria-label]="language.translations().header.navAria[link.navKey]"
+              >
+                {{ language.translations().header.nav[link.navKey] }}
+              </a>
+            }
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

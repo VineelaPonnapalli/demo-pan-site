@@ -1,0 +1,22 @@
+@if (breadcrumbs.items().length > 0) {
+  <nav class="gov-breadcrumb border-b border-slate-200 bg-white" aria-label="Breadcrumb">
+    <ol class="gov-container flex flex-wrap items-center gap-1 py-2 text-sm">
+      @for (item of breadcrumbs.items(); track item.label; let last = $last) {
+        <li class="flex items-center gap-1">
+          @if (!last && item.url) {
+            <a [routerLink]="item.url" class="gov-link font-medium">
+              {{ item.label }}
+            </a>
+          } @else {
+            <span [attr.aria-current]="last ? 'page' : null" class="font-medium text-gov-text">
+              {{ item.label }}
+            </span>
+          }
+          @if (!last) {
+            <span class="text-gov-text-muted" aria-hidden="true">/</span>
+          }
+        </li>
+      }
+    </ol>
+  </nav>
+}

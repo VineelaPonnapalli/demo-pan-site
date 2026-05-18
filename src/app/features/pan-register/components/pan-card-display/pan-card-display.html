@@ -1,0 +1,48 @@
+@let c = card();
+@let l = labels();
+
+<article class="pan-card" aria-labelledby="issued-pan-heading">
+  <header class="pan-card__header">
+    <p class="pan-card__dept">{{ l.incomeTaxLabel }}</p>
+    <h2 id="issued-pan-heading" class="pan-card__title">{{ l.cardTitle }}</h2>
+  </header>
+
+  <div class="pan-card__body">
+    <div class="pan-card__photo" aria-hidden="true">
+      <span class="pan-card__initials">{{ c.fullName.charAt(0) }}</span>
+    </div>
+
+    <dl class="pan-card__details">
+      <div>
+        <dt>{{ l.panLabel }}</dt>
+        <dd class="pan-card__pan-number">{{ c.panNumber }}</dd>
+      </div>
+      <div>
+        <dt>{{ l.nameLabel }}</dt>
+        <dd>{{ c.fullName }}</dd>
+      </div>
+      <div>
+        <dt>{{ l.dobLabel }}</dt>
+        <dd>{{ c.dateOfBirth }}</dd>
+      </div>
+      <div>
+        <dt>{{ l.emailLabel }}</dt>
+        <dd>{{ c.email }}</dd>
+      </div>
+      <div>
+        <dt>{{ l.mobileLabel }}</dt>
+        <dd>{{ c.mobile }}</dd>
+      </div>
+      <div>
+        <dt>{{ l.ackLabel }}</dt>
+        <dd class="font-mono text-sm">{{ c.acknowledgementNumber }}</dd>
+      </div>
+      <div>
+        <dt>{{ l.issuedLabel }}</dt>
+        <dd>{{ c.issuedAt | date: 'medium' }}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <p class="pan-card__note">{{ l.demoNote }}</p>
+</article>

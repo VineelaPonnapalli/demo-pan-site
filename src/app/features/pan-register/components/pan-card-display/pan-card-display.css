@@ -1,0 +1,96 @@
+.pan-card {
+  max-width: 28rem;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 2px solid #004a99;
+  background: #fff;
+  box-shadow: 0 10px 25px rgb(0 43 92 / 12%);
+}
+
+.pan-card__header {
+  background: linear-gradient(135deg, #004a99, #002b5c);
+  padding: 1rem 1.25rem;
+  color: #fff;
+}
+
+.pan-card__dept {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.pan-card__title {
+  margin: 0.25rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.pan-card__body {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+@media (min-width: 480px) {
+  .pan-card__body {
+    grid-template-columns: 5.5rem 1fr;
+    align-items: start;
+  }
+}
+
+.pan-card__photo {
+  display: flex;
+  height: 5.5rem;
+  width: 5.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+}
+
+.pan-card__initials {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #004a99;
+}
+
+.pan-card__details {
+  margin: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.pan-card__details dt {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.pan-card__details dd {
+  margin: 0.1rem 0 0;
+  font-size: 0.9rem;
+  color: #1e293b;
+}
+
+.pan-card__pan-number {
+  font-family: ui-monospace, monospace;
+  font-size: 1.25rem !important;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #004a99 !important;
+}
+
+.pan-card__note {
+  margin: 0;
+  border-top: 1px solid #e2e8f0;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.7rem;
+  color: #64748b;
+  background: #f8fafc;
+}
